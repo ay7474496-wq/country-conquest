@@ -77,6 +77,8 @@ jobs:
             </application>
           </manifest>
           EOF
+      - name: Gradle props
+        run: echo "android.useAndroidX=true" > proj/gradle.properties
       - name: Build
         working-directory: proj
         run: gradle assembleDebug --no-daemon
